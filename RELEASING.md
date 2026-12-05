@@ -2,7 +2,7 @@
 
 Releases use [ruby-gem-release](https://github.com/dblock/ruby-gem-release) and [RubyGems Trusted Publishing](https://guides.rubygems.org/trusted-publishing/#using-reusable-workflows) through GitHub Actions OIDC. No stored RubyGems API key or manual OTP is required.
 
-The development dependency and reusable workflow are pinned to `ruby-gem-release` 0.6.0.
+The development dependency and reusable workflow are pinned to `ruby-gem-release` 0.9.0.
 
 ## One-time setup
 
@@ -47,7 +47,7 @@ cat lib/danger-pr-comment/version.rb
 
 ## Recover from a failed release
 
-Check which steps succeeded before retrying. RubyGems versions cannot be overwritten, and published tags must not be moved. See the upstream [recovery instructions](https://github.com/dblock/ruby-gem-release/blob/v0.6.0/RELEASING.md#verify-and-recover) for the full procedure.
+Check which steps succeeded before retrying. RubyGems versions cannot be overwritten, and published tags must not be moved. See the upstream [recovery instructions](https://github.com/dblock/ruby-gem-release/blob/v0.9.0/RELEASING.md#verify-and-recover) for the full procedure.
 
 Before publication, the reusable workflow preserves artifacts under `release-gem-VERSION-RUN_ID-RUN_ATTEMPT`: `release.gem`, its SHA-256 manifest `release.json`, and `release.bundle` containing the exact prepared commit and tag. Artifact preservation must succeed before publishing.
 
@@ -62,4 +62,4 @@ If OIDC fails, verify both the caller and reusable-workflow repository fields, w
 
 ## Manual publishing
 
-Trusted publishing authenticates GitHub Actions, not a local shell. Prefer the release workflow. For an exceptional local release, authenticate with your RubyGems account and complete MFA. Start from clean, current `main`, set the release context environment variables documented in [Tasks](https://github.com/dblock/ruby-gem-release/blob/v0.6.0/docs/tasks.md), including `GEMSPEC_VERSION`, and use `release:validate`, `release:prepare`, tests, `release:workflow:checkpoint`, `release:publish`, and `release:bump` in that order. Keep one shared `RELEASE_DATA_DIR` directory across these commands so preparation snapshots and recovery artifacts persist. Publication tasks perform real remote writes; never use them as a preview. The old `scripts/release_version.rb` commands have been replaced by these tasks.
+Trusted publishing authenticates GitHub Actions, not a local shell. Prefer the release workflow. For an exceptional local release, authenticate with your RubyGems account and complete MFA. Start from clean, current `main`, set the release context environment variables documented in [Tasks](https://github.com/dblock/ruby-gem-release/blob/v0.9.0/docs/tasks.md), including `GEMSPEC_VERSION`, and use `release:validate`, `release:prepare`, tests, `release:workflow:checkpoint`, `release:publish`, and `release:bump` in that order. Keep one shared `RELEASE_DATA_DIR` directory across these commands so preparation snapshots and recovery artifacts persist. Publication tasks perform real remote writes; never use them as a preview. The old `scripts/release_version.rb` commands have been replaced by these tasks.
