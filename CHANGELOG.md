@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - [#30](https://github.com/danger/danger-pr-comment/pull/30): Update ruby-gem-release to 0.9.0, adding the now optional Commonmarker, and update development dependencies - [@dblock](https://github.com/dblock).
 - [#27](https://github.com/danger/danger-pr-comment/pull/27): Default `dry_run` diff to the PR event's base/head SHAs, falling back to `origin/<default_branch>` - [@dblock](https://github.com/dblock).
+- [#32](https://github.com/danger/danger-pr-comment/pull/32): Pin the actions in all workflows to commit SHAs of their latest releases, so repositories can require full-length commit SHA pins, and keep them current with Dependabot - [@dblock](https://github.com/dblock).
 
 ## [0.3.0] - 2026-11-18
 
