@@ -182,6 +182,8 @@ When GitHub provides `GITHUB_STEP_SUMMARY`, the shared Dangerfile appends the re
 
 The `Danger Comment` workflow requires explicit permissions. Reusable workflows cannot grant permissions to their callers. Required: `actions: read` (download artifacts from the Danger run), `issues: write` and `pull-requests: write` (create/update PR comments).
 
+The `danger-run.yml` workflow analyzes the pull request's base and head commits, and supports the `pull_request` event. Other events, such as `merge_group` and `push`, have no pull request number, so no report is written and the artifact upload fails. The `pull_request_target` event is not supported either, because it checks out the base branch and never fetches a fork's head commit, so Danger fails with `Commit danger_h doesn't exist`.
+
 ### Inputs
 
 #### `danger-run.yml`
