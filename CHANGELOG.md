@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- [#33](https://github.com/danger/danger-pr-comment/pull/33): Update commonmarker to 3.1 and danger-changelog to 1.0 - [@dblock](https://github.com/dblock).
 - [#30](https://github.com/danger/danger-pr-comment/pull/30): Update ruby-gem-release to 0.9.0, adding the now optional Commonmarker, and update development dependencies - [@dblock](https://github.com/dblock).
 - [#27](https://github.com/danger/danger-pr-comment/pull/27): Default `dry_run` diff to the PR event's base/head SHAs, falling back to `origin/<default_branch>` - [@dblock](https://github.com/dblock).
 
