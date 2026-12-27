@@ -12,7 +12,7 @@ group :development do
   gem 'rubocop', '1.93.0'
   gem 'rubocop-rake'
   gem 'rubocop-rspec'
-  gem 'ruby-gem-release', '0.9.0'
+  gem 'ruby-gem-release', '0.12.0'
 end
 
 group :test do
