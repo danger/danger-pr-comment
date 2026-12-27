@@ -7,8 +7,13 @@ on:
         description: 'Version to release (MAJOR.MINOR.PATCH). Leave blank to release the version in version.rb.'
         required: false
         type: string
+      dry-run:
+        description: 'Check, test, and build the release without pushing or publishing it.'
+        type: boolean
+        default: false
 
 permissions:
+  actions: read
   contents: write
   id-token: write
 
@@ -19,3 +24,4 @@ jobs:
     with:
       ruby-version: '3.3'
       version: ${{ inputs.version }}
+      dry-run: ${{ inputs.dry-run }}

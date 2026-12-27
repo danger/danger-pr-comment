@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- [#36](https://github.com/danger/danger-pr-comment/pull/36): Update ruby-gem-release to 0.12.0, grant its release workflow `actions: read`, and add a `dry-run` input to the release workflow - [@dblock](https://github.com/dblock).
 - [#35](https://github.com/danger/danger-pr-comment/pull/35): Pin GitHub Actions to commit SHAs, and have Dependabot update ruby-gem-release and its release workflow in one pull request - [@dblock](https://github.com/dblock).
 - [#33](https://github.com/danger/danger-pr-comment/pull/33): Update commonmarker to 3.1 and danger-changelog to 1.0 - [@dblock](https://github.com/dblock).
 - [#30](https://github.com/danger/danger-pr-comment/pull/30): Update ruby-gem-release to 0.9.0, adding the now optional Commonmarker, and update development dependencies - [@dblock](https://github.com/dblock).
